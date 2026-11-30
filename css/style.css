@@ -20,7 +20,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, p, dl, dd {
+h1, h2, h3, p, dl, dd, figure {
   margin: 0;
 }
 
@@ -96,10 +96,10 @@ a:focus-visible {
 }
 
 .identity__rule {
-  height: 0;
+  height: 1px;
   margin: 23px 0 24px;
   border: 0;
-  border-top: 1px solid currentColor;
+  background: url("../assets/identity-rule.svg") left center no-repeat;
 }
 
 .identity__field {
@@ -126,8 +126,8 @@ a:focus-visible {
 }
 
 .info__heading {
-  padding-bottom: 11px;
-  border-bottom: 1px solid currentColor;
+  padding-bottom: 12px;
+  background: url("../assets/info-rule.svg") left bottom no-repeat;
   font-size: 30px;
   font-weight: 700;
   line-height: 41px;
@@ -218,6 +218,53 @@ a:focus-visible {
   line-height: 23px;
 }
 
+/* Figma 60:75 / 60:79 / 60:81: 440 × 600 카드 안에 790 × 526 목업 */
+.projects {
+  padding: 175px 48px;
+}
+
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  max-width: var(--content-width);
+  margin-inline: auto;
+}
+
+.project-card {
+  position: relative;
+  aspect-ratio: 440 / 600;
+  overflow: hidden;
+  background: #eaeaea;
+}
+
+.project-card__image {
+  position: absolute;
+  top: 6.166667%;
+  left: -37.272727%;
+  width: 179.545455%;
+  max-width: none;
+  height: 87.666667%;
+  object-fit: cover;
+}
+
+.statement {
+  display: grid;
+  place-items: center;
+  min-height: 556px;
+  padding: 11px 48px 0;
+}
+
+.statement__text {
+  max-width: var(--content-width);
+  font-size: clamp(28px, 2.5vw, 48px);
+  font-weight: 700;
+  line-height: 1.354167;
+  text-align: center;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
 @media (max-width: 1599px) {
   .profile__layout {
     grid-template-columns: 280px minmax(0, 1fr);
@@ -241,6 +288,18 @@ a:focus-visible {
 }
 
 @media (max-width: 1199px) {
+  .projects {
+    padding: 104px 40px;
+  }
+
+  .projects__grid {
+    gap: 24px;
+  }
+
+  .statement {
+    min-height: 400px;
+    padding-inline: 40px;
+  }
   .profile {
     padding: 88px 40px 104px;
   }
@@ -284,6 +343,7 @@ a:focus-visible {
 
   .hero__image {
     width: 100%;
+    object-fit: cover;
     object-position: 60% center;
   }
 
@@ -357,11 +417,33 @@ a:focus-visible {
     padding-right: 0;
     font-size: 17px;
   }
+
+  .projects {
+    padding: 40px 24px 80px;
+  }
+
+  .projects__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    max-width: 440px;
+  }
+
+  .statement {
+    min-height: 360px;
+    padding: 48px 24px;
+  }
+
+  .statement__text {
+    max-width: 440px;
+    font-size: 28px;
+    line-height: 1.6;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero__image,
-  [data-reveal] {
+  [data-reveal],
+  [data-fade-up] {
     opacity: 1 !important;
     visibility: visible !important;
     transform: none !important;

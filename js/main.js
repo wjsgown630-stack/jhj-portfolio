@@ -11,7 +11,7 @@
     const media = gsap.matchMedia();
     const heroImage = document.querySelector(".hero__image");
 
-    media.add("(prefers-reduced-motion: no-preference)", function () {
+    media.add("(prefers-reduced-motion: no-preference)", function (context) {
       const heroTween = gsap.from(heroImage, {
         autoAlpha: 0,
         y: 48,
@@ -32,21 +32,36 @@
         $(heroImage).one("load.hero error.hero", showHero);
       }
 
-      $("[data-reveal-group]").each(function () {
-        const items = $(this).find("[data-reveal]").toArray();
+      // 실제 화면에 들어온 항목만 묶어 순차 등장시킨다.
+      // 모바일에서 아래쪽 카드가 미리 재생되는 것을 방지한다.
+      const revealItems = gsap.utils.toArray("[data-reveal]");
+      gsap.set(revealItems, { autoAlpha: 0, y: 28 });
+      ScrollTrigger.batch(revealItems, {
+        start: "top 90%",
+        once: true,
+        interval: 0.1,
+        onEnter: function (items) {
+          context.add(function () {
+            gsap.to(items, {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.8,
+              stagger: 0.12,
+              ease: "power2.out",
+              clearProps: "opacity,visibility,transform"
+            });
+          });
+        }
+      });
 
-        gsap.from(items, {
+      $("[data-fade-up]").each(function () {
+        gsap.from(this, {
           autoAlpha: 0,
-          y: 28,
-          duration: 0.8,
-          stagger: 0.12,
+          y: 40,
+          duration: 1.2,
           ease: "power2.out",
           clearProps: "opacity,visibility,transform",
-          scrollTrigger: {
-            trigger: this,
-            start: "top 85%",
-            once: true
-          }
+          scrollTrigger: { trigger: this, start: "top 90%", once: true }
         });
       });
 
