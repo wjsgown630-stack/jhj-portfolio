@@ -41,6 +41,23 @@
       const scroller = $(".projects__scroller")[0];
       const horizontalDistance = () => scroller.scrollWidth - scroller.clientWidth;
 
+      // 고정되는 카드의 위치 대신 작업물 섹션 진입을 기준으로 순차 등장시킨다.
+      ScrollTrigger.create({
+        trigger: projects,
+        start: "top 90%",
+        once: true,
+        onEnter: () => context.add(() => {
+          gsap.from($(".project-card[data-reveal]").toArray(), {
+            opacity: 0,
+            y: 28,
+            duration: 0.8,
+            stagger: 0.12,
+            ease: "power2.out",
+            clearProps: "opacity,transform"
+          });
+        })
+      });
+
       // 작업물 구간을 고정하고 세로 스크롤 거리만큼 목업을 가로로 넘긴다.
       $(projects).addClass("projects--scroll-driven");
       gsap.fromTo(scroller, { scrollLeft: 0 }, {
@@ -76,9 +93,8 @@
         $(heroImage).one("load.hero error.hero", showHero);
       }
 
-      // 실제 화면에 들어온 항목만 묶어 순차 등장시킨다.
-      // 모바일에서 아래쪽 카드가 미리 재생되는 것을 방지한다.
-      const revealItems = gsap.utils.toArray("[data-reveal]");
+      // 프로필은 화면에 들어온 항목만 묶어 순차 등장시킨다.
+      const revealItems = gsap.utils.toArray(".profile [data-reveal]");
       gsap.set(revealItems, { autoAlpha: 0, y: 28 });
       ScrollTrigger.batch(revealItems, {
         start: "top 90%",
