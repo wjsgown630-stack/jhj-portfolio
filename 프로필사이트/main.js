@@ -3,15 +3,59 @@
   "use strict";
 
   // 콘텐츠는 기본적으로 보인다. CDN 로딩 실패 시에도 페이지를 읽을 수 있다.
-  if (!window.jQuery || !window.gsap || !window.ScrollTrigger) return;
+  if (!window.jQuery) return;
 
   jQuery(function ($) {
+    // 버튼 글자색 변경 실습
+    $(".web-btn, .pro-btn, .pdf-btn").click(function () {
+      $(this).addClass("active");
+    });
+
+    // 팝업 열기 실습
+    $(".web-btn").click(function () {
+      $(".popup").addClass("active");
+    });
+
+    $(".pro-btn").click(function () {
+      $(".popup").addClass("active");
+    });
+
+    $(".pdf-btn").click(function () {
+      $(".popup").addClass("active");
+    });
+
+    // 팝업 닫기 실습
+    $(".popup-close").click(function () {
+      $(".popup").removeClass("active");
+    });
+
+    if (!window.gsap || !window.ScrollTrigger) return;
+
     gsap.registerPlugin(ScrollTrigger);
 
     const media = gsap.matchMedia();
     const heroImage = document.querySelector(".hero__image");
 
     media.add("(prefers-reduced-motion: no-preference)", function (context) {
+      const projects = $(".projects")[0];
+      const scroller = $(".projects__scroller")[0];
+      const horizontalDistance = () => scroller.scrollWidth - scroller.clientWidth;
+
+      // 작업물 구간을 고정하고 세로 스크롤 거리만큼 목업을 가로로 넘긴다.
+      $(projects).addClass("projects--scroll-driven");
+      gsap.fromTo(scroller, { scrollLeft: 0 }, {
+        scrollLeft: horizontalDistance,
+        ease: "none",
+        scrollTrigger: {
+          trigger: projects,
+          start: "top top",
+          end: () => "+=" + horizontalDistance(),
+          pin: true,
+          scrub: true,
+          invalidateOnRefresh: true
+        }
+      });
+
       const heroTween = gsap.from(heroImage, {
         autoAlpha: 0,
         y: 48,
@@ -67,6 +111,8 @@
 
       return function () {
         $(heroImage).off(".hero");
+        $(projects).removeClass("projects--scroll-driven");
+        scroller.scrollLeft = 0;
       };
     });
 

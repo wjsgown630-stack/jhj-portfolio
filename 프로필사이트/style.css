@@ -234,6 +234,19 @@ a:focus-visible {
   outline-offset: -2px;
 }
 
+.projects--scroll-driven {
+  display: grid;
+  align-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: 24px;
+}
+
+.projects--scroll-driven .projects__scroller {
+  overflow: hidden;
+  scroll-snap-type: none;
+}
+
 .projects__grid {
   display: flex;
   gap: clamp(18px, 1.823vw, 35px);
@@ -301,6 +314,10 @@ a:focus-visible {
   background: #fff8;
 }
 
+.project-card__actions button.active {
+  color: red;
+}
+
 .statement {
   display: grid;
   place-items: center;
@@ -317,6 +334,41 @@ a:focus-visible {
   text-align: center;
   word-break: keep-all;
   overflow-wrap: break-word;
+}
+
+.popup {
+  display: none;
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 1440px;
+  height: 1000px;
+  max-width: calc(100% - 32px);
+  max-height: calc(100dvh - 32px);
+  background-color: #fff;
+  border: 1px solid #333;
+  z-index: 1000;
+}
+
+.popup.active {
+  display: block;
+}
+
+.popup-close {
+  position: absolute;
+  top: 28px;
+  right: 30px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.popup-close img {
+  display: block;
 }
 
 @media (max-width: 1599px) {
