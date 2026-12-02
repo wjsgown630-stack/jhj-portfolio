@@ -1,4 +1,4 @@
-﻿/* global jQuery, gsap, ScrollTrigger */
+/* global jQuery, gsap, ScrollTrigger */
 (function () {
   "use strict";
 
@@ -18,19 +18,9 @@
 
     const motion = gsap.matchMedia();
     motion.add("(prefers-reduced-motion: no-preference)", () => {
-      const intro = $(".intro")[0];
-      const hero = $(".hero__image")[0];
-
-      // Figma의 일곱 장면을 한 화면에서 차례로 합성한다.
+      // 첫 섹션에서 별과 연결선을 완성한 뒤 그대로 두는 타임라인.
       gsap.set("[data-stage]", { autoAlpha: 0 });
-      gsap.set(hero, { y: 28, autoAlpha: 0 });
-      intro.hidden = false;
-
-      const sequence = gsap.timeline({
-        onComplete() {
-          intro.hidden = true;
-        }
-      });
+      const sequence = gsap.timeline();
 
       for (let stage = 1; stage <= 6; stage += 1) {
         const time = 0.2 + (stage - 1) * 0.24;
@@ -47,10 +37,6 @@
           autoAlpha: 1, scale: 1, duration: 0.3, ease: "power2.out"
         }, time + 0.09);
       }
-
-      sequence
-        .to(intro, { autoAlpha: 0, duration: 0.7, ease: "power2.inOut" }, 2.05)
-        .to(hero, { autoAlpha: 1, y: 0, duration: 0.8, ease: "power2.out", clearProps: "all" }, 2);
 
       if (window.ScrollTrigger) {
         gsap.registerPlugin(ScrollTrigger);
@@ -76,8 +62,6 @@
           scrollTrigger: { trigger: ".statement", start: "top 85%", once: true }
         });
       }
-
-      return () => { intro.hidden = true; };
     });
 
     if (window.ScrollTrigger) {

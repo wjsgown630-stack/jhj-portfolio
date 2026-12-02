@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
@@ -10,17 +10,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=IM+Fell+Double+Pica&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script defer src="assets/vendor/jquery-3.7.1.min.js"></script>
   <script defer src="assets/vendor/gsap.min.js"></script>
   <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
-  <script defer src="main.js"></script>
+  <script defer src="main.js?v=2"></script>
 </head>
 <body>
   <main>
     <!-- 1. Loading 01–07 -->
-    <div class="intro" hidden aria-hidden="true">
-      <div class="intro__stage">
+    <section class="intro" aria-label="Connecting the dots">
+      <div class="intro__stage" aria-hidden="true">
         <img class="intro__background" src="assets/background.png" alt="">
         <div class="intro__connection" data-stage="2"><img src="assets/connection-1.svg" alt=""></div>
         <div class="intro__connection" data-stage="3"><img src="assets/connection-2.svg" alt=""></div>
@@ -40,7 +40,7 @@
       </div>
       <p class="intro__copy" lang="en">Connecting the dots.</p>
       <p class="intro__label" lang="en">Loading...</p>
-    </div>
+    </section>
     <!-- 2. 메인 비주얼 -->
     <section class="hero" aria-label="포트폴리오 인트로">
       <img class="hero__image" src="assets/hero.png" alt="파스텔빛 우주의 신경망" fetchpriority="high">

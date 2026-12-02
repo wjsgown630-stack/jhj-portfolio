@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   color-scheme: light;
   --color-text: #000;
   --color-background: #fff;
@@ -460,9 +460,9 @@ a:focus-visible {
 
 /* 4차 시안의 로딩 장면 */
 .intro {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
+  position: relative;
+  height: 100svh;
+  min-height: 360px;
   overflow: hidden;
   background: #151223 url("assets/background.png") center / cover no-repeat;
   color: #f9f1eb;
