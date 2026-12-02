@@ -1,0 +1,8 @@
+[  155128ms] [WARNING] crbug/1173575, non-JS module files deprecated. @ file:///C:/Users/wjsgo/Documents/GitHub/jhj-portfolio/%EB%8A%A5%EB%A0%A5%EB%8B%A8%EC%9C%84%ED%8F%89%EA%B0%80/:232
+[  155184ms] TypeError: Failed to execute 'getComputedStyle' on 'Window': parameter 1 is not of type 'Element'.
+    at eval (eval at predicate (eval at evaluate (:370:30)), <anonymous>:1:5)
+    at predicate (eval at evaluate (:370:30), <anonymous>:7:27)
+    at next (eval at evaluate (:370:30), <anonymous>:29:33)
+    at eval (eval at evaluate (:370:30), <anonymous>:42:13)
+    at UtilityScript.evaluate (<anonymous>:372:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
