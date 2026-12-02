@@ -1,12 +1,8 @@
-<!DOCTYPE html>
-<html lang="ko">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="refresh" content="0; url=./능력단위평가/">
-    <title>전해주 | 포트폴리오</title>
-  </head>
-  <body>
-    <p><a href="./능력단위평가/">전해주 포트폴리오 열기</a></p>
-  </body>
-</html>
+---
+layout: null
+---
+{%- capture portfolio -%}
+  {%- include_relative 능력단위평가/index.html -%}
+{%- endcapture -%}
+{%- assign asset_base = '<head><base href="./%EB%8A%A5%EB%A0%A5%EB%8B%A8%EC%9C%84%ED%8F%89%EA%B0%80/">' -%}
+{{ portfolio | replace_first: '<head>', asset_base }}
