@@ -1,0 +1,133 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>전해주 | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/vendor/jquery-3.7.1.min.js"></script>
+  <script defer src="assets/vendor/gsap.min.js"></script>
+  <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <main>
+    <section class="cover" aria-label="포트폴리오 인트로">
+      <div class="scene">
+        <img class="cover-bg" src="assets/cover.png" alt="" fetchpriority="high">
+        <div class="sun" aria-hidden="true"></div>
+        <div class="lace-exit lace-exit--up" aria-hidden="true">
+          <div class="lace lace--first"><img src="assets/lace-01.png" alt=""></div>
+        </div>
+        <div class="lace-exit lace-exit--down" aria-hidden="true">
+          <div class="lace lace--second"><img src="assets/lace-02.png" alt=""></div>
+        </div>
+        <div class="shade" aria-hidden="true"></div>
+        <div class="particles" aria-hidden="true"></div>
+        <h1 class="cover-title"><img src="assets/title.png" alt="Portfolio"></h1>
+      </div>
+    </section>
+
+    <section class="profile" aria-label="프로필">
+      <div class="profile-grid">
+        <header class="identity" data-reveal>
+          <img class="portrait" src="assets/portrait.png" alt="전해주 프로필 사진" width="320" height="411" loading="lazy">
+          <div class="identity-copy">
+            <h2>전해주</h2>
+            <p lang="en">JEON HAEJU</p>
+            <img class="rule" src="assets/identity-rule.svg" alt="">
+            <p>UI/UX · 시각디자인 · 웹디자인</p>
+          </div>
+        </header>
+
+        <div class="profile-details">
+          <section class="detail" data-reveal>
+            <h2 lang="en">About</h2>
+            <img class="rule" src="assets/profile-rule.svg" alt="">
+            <dl>
+              <div><dt>Name</dt><dd>전해주</dd></div>
+              <div><dt>Age</dt><dd>만 24세 / 2002.09.11</dd></div>
+              <div><dt>Phone</dt><dd>010-0000-0000</dd></div>
+              <div><dt>Email</dt><dd><a href="mailto:wjsgown135@naver.com">wjsgown135@naver.com</a></dd></div>
+            </dl>
+          </section>
+
+          <section class="detail" data-reveal>
+            <h2 lang="en">Education</h2>
+            <img class="rule" src="assets/profile-rule.svg" alt="">
+            <div class="record">
+              <strong>국립공주대학교</strong>
+              <span>의류상품학과</span>
+              <time>2021.03 – 2025.02</time>
+            </div>
+          </section>
+
+          <section class="detail" data-reveal>
+            <h2 lang="en">Skills</h2>
+            <img class="rule" src="assets/profile-rule.svg" alt="">
+            <dl>
+              <div><dt>Design</dt><dd>Figma · Photoshop · Illustrator</dd></div>
+              <div><dt>Publishing</dt><dd>HTML · CSS</dd></div>
+              <div><dt>Interaction</dt><dd>JavaScript · jQuery</dd></div>
+              <div><dt>AI</dt><dd>Chat GPT</dd></div>
+            </dl>
+          </section>
+
+          <section class="detail" data-reveal>
+            <h2 lang="en">License</h2>
+            <img class="rule" src="assets/profile-rule.svg" alt="">
+            <div class="record">
+              <strong>GTQ photoshop 1급</strong>
+              <div class="record-meta"><span>KCP자격</span><time datetime="2024-06">2024.06</time></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" aria-label="디자인 작업물">
+      <div class="projects-scroll" role="region" tabindex="0" aria-label="좌우로 스크롤하는 작업물">
+        <div class="project-list">
+          <article class="project project--1" data-reveal aria-label="노트북 목업">
+            <img src="assets/project-1.png" alt="노트북 목업" width="830" height="554" loading="lazy">
+            <div class="project-actions" lang="en">
+              <button type="button" data-project="1" data-document="WEBSITE">WEBSITE</button>
+              <button type="button" data-project="1" data-document="PROCESS">PROCESS</button>
+              <button type="button" data-project="1" data-document="PDF">PDF</button>
+            </div>
+          </article>
+          <article class="project project--2" data-reveal aria-label="모니터 목업">
+            <img src="assets/project-2.png" alt="모니터 목업" width="841" height="561" loading="lazy">
+            <div class="project-actions" lang="en">
+              <button type="button" data-project="2" data-document="WEBSITE">WEBSITE</button>
+              <button type="button" data-project="2" data-document="PROCESS">PROCESS</button>
+              <button type="button" data-project="2" data-document="PDF">PDF</button>
+            </div>
+          </article>
+          <article class="project project--3" data-reveal aria-label="디자인 작업물 목업">
+            <img src="assets/project-3.png" alt="디자인 작업물 목업" width="844" height="563" loading="lazy">
+            <div class="project-actions" lang="en">
+              <button type="button" data-project="3" data-document="WEBSITE">WEBSITE</button>
+              <button type="button" data-project="3" data-document="PROCESS">PROCESS</button>
+              <button type="button" data-project="3" data-document="PDF">PDF</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="statement" aria-label="디자인 철학">
+      <p>호기심으로 <strong>발견</strong>하고, 다채로운 시선으로 <strong>가능성</strong>을 디자인합니다.</p>
+    </section>
+  </main>
+
+  <dialog class="project-dialog" aria-labelledby="project-dialog-title">
+    <form method="dialog"><button aria-label="닫기">×</button></form>
+    <h2 id="project-dialog-title"></h2>
+    <p>아직 등록된 자료가 없습니다.</p>
+  </dialog>
+</body>
+</html>
